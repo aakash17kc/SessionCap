@@ -29,4 +29,4 @@ SessionCap is not directed at children under 13.
 
 ## Contact
 
-Questions about this policy: CONTACT_EMAIL
+Questions about this policy: aakash17.kc@gmail.com
