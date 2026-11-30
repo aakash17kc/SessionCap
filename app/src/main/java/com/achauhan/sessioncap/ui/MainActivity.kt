@@ -30,7 +30,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -66,8 +65,6 @@ import kotlinx.coroutines.withContext
 private val DAILY_OPTIONS = listOf(15, 30, 45, 60, 90, 120, 150, 180, 240, 300, 360, 480, 600, 720)
 private val SESSION_OPTIONS = listOf(5, 10, 15, 20, 25, 30, 45, 60, 90, 120, 180)
 private val COOLDOWN_OPTIONS = listOf(0, 5, 10, 15, 30, 45, 60, 90, 120, 180, 240, 360, 480, 720)
-private val GRACE_OPTIONS = listOf(0, 1, 2, 3, 5, 10)
-
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -95,7 +92,6 @@ private fun Root() {
 private fun HomeScreen(onAdd: () -> Unit, onEdit: (String) -> Unit) {
     val context = LocalContext.current
     val limits by Store.limits.collectAsStateWithLifecycle()
-    val grace by Store.graceMin.collectAsStateWithLifecycle()
     var resumes by remember { mutableIntStateOf(0) }
     LifecycleResumeEffect(Unit) {
         resumes++
@@ -144,16 +140,6 @@ private fun HomeScreen(onAdd: () -> Unit, onEdit: (String) -> Unit) {
             FilledTonalButton(onClick = onAdd, modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
                 Text("Add app")
             }
-            Spacer(Modifier.height(24.dp))
-            HorizontalDivider()
-            StepperRow(
-                title = "Grace period",
-                subtitle = "Come back within this and the session continues",
-                value = grace,
-                options = GRACE_OPTIONS,
-                format = { if (it == 0) "Off" else "$it min" },
-                onChange = Store::setGrace,
-            )
         }
     }
 }
@@ -280,14 +266,14 @@ private fun EditScreen(pkg: String, onDone: () -> Unit) {
         }
         StepperRow(
             "Session",
-            "Continuous use before it closes",
+            "Use before it closes; short breaks only pause it",
             session,
             SESSION_OPTIONS.filter { it <= daily },
             Time::dur,
         ) { session = it }
         StepperRow(
             "Cooldown",
-            "Wait before the next session",
+            "Break needed before a fresh session",
             cooldown,
             COOLDOWN_OPTIONS,
             { if (it == 0) "None" else Time.dur(it) },

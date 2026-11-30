@@ -18,12 +18,12 @@
 >
 > Set three things per app:
 > • Daily limit: total time per day (e.g. 2 hours)
-> • Session limit: continuous use before the app closes (e.g. 15 minutes)
-> • Cooldown: how long before you can start the next session (e.g. 1 hour)
+> • Session limit: use before the app closes (e.g. 15 minutes)
+> • Cooldown: the break you need before a fresh session (e.g. 1 hour)
 >
 > When a session runs out, SessionCap sends you to the home screen. Open the app again during the cooldown and you'll see a calm "back at 9:45 PM" screen instead.
 >
-> • Grace period: step out to reply to a message and come back, and your session continues
+> • No loophole: short breaks pause your session but don't refill it. Only a full cooldown does
 > • Quiet heads-up 5 minutes before a session ends
 > • Need a moment? Take 5 more minutes after a 10-second pause
 > • Daily limits reset at midnight

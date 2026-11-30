@@ -158,16 +158,18 @@ class MonitorService : Service() {
         }
     }
 
+    /** A session only resets after a break at least as long as the cooldown; shorter breaks just pause it. */
     private fun onEnter(now: Long) {
         val p = fgPkg ?: return
-        if (!Store.limits.value.containsKey(p)) {
+        val limit = Store.limits.value[p]
+        if (limit == null) {
             mode = Mode.IDLE
             return
         }
         val s = Store.session(p)
         val cooldownOver = s.cooldownUntil in 1..now
-        val graceExpired = s.cooldownUntil == 0L && stintStart - s.lastLeftAt > Store.graceMs
-        if (cooldownOver || graceExpired) s.newSession()
+        val restedEnough = s.cooldownUntil == 0L && stintStart - s.lastLeftAt >= limit.cooldownMs
+        if (cooldownOver || restedEnough) s.newSession()
         check(now)
     }
 

@@ -39,7 +39,6 @@ class Session(
 /** Single-process store. All access happens on the main thread (UI and service share it). */
 object Store {
     private const val KEY_LIMITS = "limits"
-    private const val KEY_GRACE = "grace_min"
     private const val SESSION_PREFIX = "s:"
 
     private lateinit var prefs: SharedPreferences
@@ -48,14 +47,8 @@ object Store {
     private val _limits = MutableStateFlow<Map<String, AppLimit>>(emptyMap())
     val limits: StateFlow<Map<String, AppLimit>> = _limits.asStateFlow()
 
-    private val _graceMin = MutableStateFlow(2)
-    val graceMin: StateFlow<Int> = _graceMin.asStateFlow()
-
-    val graceMs get() = _graceMin.value * 60_000L
-
     fun init(context: Context) {
         prefs = context.getSharedPreferences("store", Context.MODE_PRIVATE)
-        _graceMin.value = prefs.getInt(KEY_GRACE, 2)
         val arr = JSONArray(prefs.getString(KEY_LIMITS, "[]"))
         _limits.value = (0 until arr.length()).map { arr.getJSONObject(it) }.associate { o ->
             o.getString("pkg") to AppLimit(
@@ -77,11 +70,6 @@ object Store {
         sessions.remove(pkg)
         prefs.edit { remove(SESSION_PREFIX + pkg) }
         saveLimits()
-    }
-
-    fun setGrace(min: Int) {
-        _graceMin.value = min
-        prefs.edit { putInt(KEY_GRACE, min) }
     }
 
     fun session(pkg: String): Session = sessions.getOrPut(pkg) {
