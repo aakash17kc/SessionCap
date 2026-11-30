@@ -42,7 +42,7 @@
 
 ## App content forms
 
-**Privacy policy URL:** hosted copy of `docs/privacy-policy.md`
+**Privacy policy URL:** https://aakash17kc.github.io/SessionCap/privacy-policy.html
 
 **App access:** All functionality is available without special access (no login).
 
