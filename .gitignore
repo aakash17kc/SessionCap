@@ -2,7 +2,10 @@
 .kotlin/
 build/
 local.properties
+keystore.properties
+*.jks
 .idea/
 *.iml
 .DS_Store
 captures/
+*.mp4

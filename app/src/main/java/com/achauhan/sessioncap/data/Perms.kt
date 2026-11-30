@@ -11,7 +11,7 @@ import android.os.Process
 import android.provider.Settings
 
 enum class Perm(val title: String, val body: String) {
-    USAGE("Usage access", "Needed to see which app is open."),
+    USAGE("Usage access", "Needed to see which app is open. Usage data never leaves this phone."),
     OVERLAY("Display over other apps", "Needed to show the block screen."),
     NOTIFICATIONS("Notifications", "For the 5-minute warning."),
     BATTERY("Unrestricted battery", "Stops One UI from putting SessionCap to sleep. Open App info → Battery → Unrestricted."),
